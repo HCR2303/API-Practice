@@ -43,9 +43,10 @@ de la promesa e incluso se debe conseguir los datos en formato JSON manualmente 
 AXIOS maneja los errores y transforma los datos automáticamente*/
 
 //creacion de una tarjeta para un show
-async function createShow(urlImagen,titlulo,rating,generos){
+async function createShow(urlImagen,titulo,rating,generos,ID){
     const div=document.createElement("div");
-    div.classList.add("tarjetaShow")    
+    div.classList.add("tarjetaShow")
+    div.id=`https://api.tvmaze.com/shows/${ID}`
     const imagen=document.createElement("img");
     const title=document.createElement("h2");
     const scoreRating=document.createElement("p");
@@ -55,16 +56,15 @@ async function createShow(urlImagen,titlulo,rating,generos){
     const page=document.querySelector("main");
     try{
         imagen.src=urlImagen;
-        imagen.alt=`${title}_img`;
-        title.textContent=titlulo;
+        imagen.alt=`${titulo}_img`;
+        title.textContent=titulo;
         scoreRating.textContent=rating;
         genres.textContent="Genero(s): " + generos.join(", ");
         div.appendChild(imagen);
         div.appendChild(title);
         div.appendChild(scoreRating);
         div.appendChild(genres);
-        page.appendChild(div);
-        
+        page.appendChild(div);        
     }
     catch{
         console.error("Se produjo un error con la creación de la tarjeta")
@@ -72,7 +72,8 @@ async function createShow(urlImagen,titlulo,rating,generos){
     return page;
 }
 
-//Función interactiva
+//Funciones interactivas
+//Función que simula un hover
 function hover(){
     const main=document.querySelector("main");
     main.addEventListener("mouseover",(evento)=>{
@@ -89,14 +90,30 @@ function hover(){
     })
 }
 
+//Funcion para la creación de una hoja nueva
 
+
+//Funcion de click en imagen
+async function newPage(){  
+    const main=document.querySelector("main");  
+    main.addEventListener("click",(evento)=>{
+        if(evento.target.closest("img")){
+            const elemento= evento.target.closest("div");
+            if (elemento.classList.contains("mouse")){
+                localStorage.setItem("apiURL",elemento.id);
+                window.open("alternativeIndex.html");                
+            }            
+        }
+    })
+}
 
 document.addEventListener("DOMContentLoaded", async ()=>{
     try{
         const shows=await getApiShows();
-        for(let show of shows) {
-            createShow(show.image.medium,show.name,show.rating.average,show.genres);
-        } 
+        for(const show of shows) {
+            createShow(show.image.medium,show.name,show.rating.average,show.genres,show.id);                     
+        }
+        newPage();
         hover();   
     }
     catch{

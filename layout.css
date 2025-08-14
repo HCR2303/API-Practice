@@ -68,6 +68,7 @@ main .tarjetaShow {
 main .tarjetaShow img {
   width: 138px;
   height: 160px;
+  cursor: pointer;
 }
 main .tarjetaShow h2 {
   font-size: 1rem;

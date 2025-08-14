@@ -1,0 +1,76 @@
+@import url("./_variables.scss");
+
+*{
+    width: 100%;
+    font-size: 20px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+body{
+    box-sizing: border-box;
+    width: 99%;    
+    background-image: url("https://thumbs.dreamstime.com/b/fondo-abstracto-rosa-textura-suave-y-contenido-tranquilizante-cielo-de-puesta-sol-sobre-borroso-color-del-en-pastel-con-nubes-262995426.jpg");
+    background-size: cover;
+    background-repeat:repeat-y;
+
+    main{
+        width: 100%;
+        display: flex;
+        flex-direction: row;    
+        justify-content: center;
+        @include littleScreen{
+            flex-direction: column;
+        }
+        
+        img{
+            width: 40%;
+            height: 500px;
+            @include littleScreen{
+                width: 100%;
+            }
+        }
+        div{
+            display: flex;
+            flex-direction: column;
+            justify-items: center;
+            justify-content: space-between;
+            padding: 5rem;
+            @include mediumScreen{
+                padding: 2rem;
+            }
+            @include littleScreen{
+                padding: 1rem;                
+            }
+            h4{    
+                
+                background-color: $colorRosa;
+                box-sizing: border-box;
+                padding: 6px 25px;
+                border-radius: 100px;
+                border-style: dotted;
+                border-color: rgb(165, 106, 106);
+                border-width: 2px;
+                font-size: 1.5rem;
+                text-align: center;
+                margin: 0;
+                width: fit-content;
+                align-self: center;                
+            }
+
+
+            >p:nth-of-type(1){
+                text-align: center;
+            }
+
+            button{
+                align-self: center;
+                text-align: center;
+                padding: 0.2rem 1rem ;
+                border-radius: 100px;
+                width: fit-content;
+                background-color: rgb(2, 198, 140);
+                cursor: pointer;
+            }
+        }
+    }    
+}
+

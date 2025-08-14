@@ -1,0 +1,78 @@
+* {
+  width: 100%;
+  font-size: 20px;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  box-sizing: border-box;
+  width: 99%;
+  background-image: url("https://thumbs.dreamstime.com/b/fondo-abstracto-rosa-textura-suave-y-contenido-tranquilizante-cielo-de-puesta-sol-sobre-borroso-color-del-en-pastel-con-nubes-262995426.jpg");
+  background-size: cover;
+  background-repeat: repeat-y;
+}
+body main {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+}
+@media screen and (max-width: 500px) {
+  body main {
+    flex-direction: column;
+  }
+}
+body main img {
+  width: 40%;
+  height: 500px;
+}
+@media screen and (max-width: 500px) {
+  body main img {
+    width: 100%;
+  }
+}
+body main div {
+  display: flex;
+  flex-direction: column;
+  justify-items: center;
+  justify-content: space-between;
+  padding: 5rem;
+}
+@media screen and (min-width: 501px) and (max-width: 1000px) {
+  body main div {
+    padding: 2rem;
+  }
+}
+@media screen and (max-width: 500px) {
+  body main div {
+    padding: 1rem;
+  }
+}
+body main div h4 {
+  background-color: rgb(253, 228, 235);
+  box-sizing: border-box;
+  padding: 6px 25px;
+  border-radius: 100px;
+  border-style: dotted;
+  border-color: rgb(165, 106, 106);
+  border-width: 2px;
+  font-size: 1.5rem;
+  text-align: center;
+  margin: 0;
+  width: -moz-fit-content;
+  width: fit-content;
+  align-self: center;
+}
+body main div > p:nth-of-type(1) {
+  text-align: center;
+}
+body main div button {
+  align-self: center;
+  text-align: center;
+  padding: 0.2rem 1rem;
+  border-radius: 100px;
+  width: -moz-fit-content;
+  width: fit-content;
+  background-color: rgb(2, 198, 140);
+  cursor: pointer;
+}/*# sourceMappingURL=alternativeLayout.css.map */
